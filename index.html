@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Git, GitHub y GitFlow · Unidad de Archivo YoRHa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+
+<nav class="hud-top" aria-label="Barra de estado del sistema">
+  <div class="hud-inner">
+    <div class="hud-brand"><span class="hud-dot"></span> YoRHa OS // ARCHIVO GIT-FLOW</div>
+    <div class="hud-controls">
+      <span id="hud-sync">LECTURA: 0%</span>
+      <span id="hud-clock">00:00:00</span>
+      <button class="sfx-btn active" id="sfx-toggle" type="button" title="Activar o silenciar efectos de sonido tácticos">SFX: ON</button>
+    </div>
+  </div>
+  <div class="scroll-track"><div class="scroll-fill" id="scroll-fill"></div></div>
+</nav>
+
+<main>
+
+  <header class="box hero">
+    <span class="tag">ARCHIVO 01</span>
+    <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="Emblema dorado con símbolo de ramas Git">
+      <g fill="none" stroke="#d4af37">
+        <circle cx="100" cy="100" r="92" stroke-width="1" stroke="#8a7226"/>
+        <g class="r1"><circle cx="100" cy="100" r="82" stroke-width="3" stroke-dasharray="3 9"/><rect x="96" y="14" width="8" height="8" fill="#d4af37"/><rect x="96" y="178" width="8" height="8" fill="#d4af37"/></g>
+        <g class="r2"><polygon points="100,28 162,64 162,136 100,172 38,136 38,64" stroke-width="2"/><circle cx="100" cy="28" r="4" fill="#d4af37"/><circle cx="38" cy="136" r="4" fill="#d4af37"/><circle cx="162" cy="136" r="4" fill="#d4af37"/></g>
+        <g stroke-width="4"><line x1="100" y1="62" x2="100" y2="138"/><path d="M100 110 C100 90 132 98 132 74"/></g>
+        <g fill="#000" stroke-width="4"><circle cx="100" cy="62" r="9"/><circle cx="100" cy="138" r="9"/><circle cx="132" cy="74" r="9"/></g>
+        <circle class="pulse" cx="100" cy="100" r="3" fill="#d4af37"/>
+      </g>
+    </svg>
+    <h1 class="glitch" data-t="GIT · GITHUB · GITFLOW">GIT · GITHUB · GITFLOW</h1>
+    <p class="sub" id="typed" aria-label="Guía para trabajar en equipo sin pisarse el código"></p>
+
+    <!-- IMAGEN 01: Guarda tu imagen de 2B / NieR como "nier-hero.jpg" en esta misma carpeta -->
+    <figure class="holo-frame">
+      <img class="nier-filter" src="nier-hero.jpg" alt="Unidad YoRHa 2B observando el árbol holográfico de ramas Git"
+        onerror="this.onerror=null;this.className='';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 960 340%22><rect width=%22960%22 height=%22340%22 fill=%22%23070604%22/><g stroke=%22%238a7226%22 fill=%22none%22><circle cx=%22480%22 cy=%22170%22 r=%22130%22 stroke-dasharray=%224 8%22/><circle cx=%22480%22 cy=%22170%22 r=%2285%22/><path d=%22M180 170h600M480 30v280%22 opacity=%22.3%22/></g><g stroke=%22%23d4af37%22 stroke-width=%223%22 fill=%22none%22><path d=%22M480 265V85M480 205c0-40 90-30 90-80M480 165c0-40-90-30-90-80%22/><circle cx=%22480%22 cy=%2285%22 r=%228%22 fill=%22%23000%22/><circle cx=%22570%22 cy=%22125%22 r=%228%22 fill=%22%23000%22/><circle cx=%22390%22 cy=%2285%22 r=%228%22 fill=%22%23000%22/><circle cx=%22480%22 cy=%22265%22 r=%228%22 fill=%22%23d4af37%22/></g><text x=%22480%22 y=%22318%22 fill=%22%23d4af37%22 font-family=%22monospace%22 font-size=%2214%22 text-anchor=%22middle%22>GUARDA TU IMAGEN COMO &quot;nier-hero.jpg&quot; EN ESTA CARPETA</text></svg>'">
+      <figcaption class="holo-cap">
+        <span><b>REGISTRO 01 //</b> UNIDAD YoRHa No.2 TIPO B</span>
+        <span>PROTOCOLO DE CONTROL DE VERSIONES</span>
+      </figcaption>
+    </figure>
+
+    <div class="team">
+      <div class="pod"><svg viewBox="0 0 64 64" fill="none" stroke="#d4af37" stroke-width="2"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/><circle cx="32" cy="26" r="8"/><path d="M16 50c2-10 10-14 16-14s14 4 16 14"/></svg><b>Ricardo Calderon</b><small>Unidad 01</small><div class="sync-bar"><span></span></div></div>
+      <div class="pod"><svg viewBox="0 0 64 64" fill="none" stroke="#d4af37" stroke-width="2"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/><circle cx="32" cy="26" r="8"/><path d="M16 50c2-10 10-14 16-14s14 4 16 14"/></svg><b>Daniel Guzman</b><small>Unidad 02</small><div class="sync-bar"><span></span></div></div>
+      <div class="pod"><svg viewBox="0 0 64 64" fill="none" stroke="#d4af37" stroke-width="2"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/><circle cx="32" cy="26" r="8"/><path d="M16 50c2-10 10-14 16-14s14 4 16 14"/></svg><b>Diego Sanches</b><small>Unidad 03</small><div class="sync-bar"><span></span></div></div>
+      <div class="pod"><svg viewBox="0 0 64 64" fill="none" stroke="#d4af37" stroke-width="2"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/><circle cx="32" cy="26" r="8"/><path d="M16 50c2-10 10-14 16-14s14 4 16 14"/></svg><b>Ariel Vazco</b><small>Unidad 04</small><div class="sync-bar"><span></span></div></div>
+    </div>
+  </header>
+
+  <section class="box">
+    <span class="tag">DATOS</span>
+    <h2>Conceptos clave</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="p1">Git</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p2">GitHub</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p3">GitFlow</button>
+    </div>
+    <div class="panel" id="p1"><div class="row">
+      <svg class="ic" viewBox="0 0 120 120" fill="none" stroke="#d4af37" stroke-width="3"><rect x="12" y="12" width="96" height="96" transform="rotate(45 60 60)" stroke="#8a7226"/><line x1="60" y1="30" x2="60" y2="90"/><path d="M60 72C60 56 84 62 84 44"/><g fill="#000"><circle cx="60" cy="30" r="7"/><circle cx="60" cy="90" r="7"/><circle cx="84" cy="44" r="7"/></g></svg>
+      <div><p>Git es un sistema de control de versiones distribuido. Guarda el historial del proyecto como una serie de fotografías llamadas <code>commits</code>, así puedes volver a cualquier punto anterior y saber quién cambió qué.</p>
+      <ul><li>Funciona en tu computadora, sin internet.</li><li>Cada persona tiene el historial completo.</li><li>Las ramas (<code>branches</code>) permiten probar ideas sin romper el código principal.</li></ul></div></div></div>
+    <div class="panel" id="p2" hidden><div class="row">
+      <svg class="ic" viewBox="0 0 120 120" fill="none" stroke="#d4af37" stroke-width="3"><path d="M30 80a20 20 0 0 1 4-39 28 28 0 0 1 54 6 17 17 0 0 1 2 33z" stroke="#8a7226"/><path d="M60 100V58M44 72l16-16 16 16"/></svg>
+      <div><p>GitHub es una plataforma web que aloja repositorios Git en la nube. Git es la herramienta; GitHub es donde el equipo comparte y revisa el trabajo.</p>
+      <ul><li><b>Pull Request:</b> solicitud para unir tu rama con otra, con revisión del equipo.</li><li><b>Issues:</b> tareas, errores o ideas.</li><li><b>Fork:</b> tu copia personal de un repositorio ajeno.</li><li><b>Actions:</b> automatiza pruebas y despliegues.</li></ul></div></div></div>
+    <div class="panel" id="p3" hidden><div class="row">
+      <svg class="ic" viewBox="0 0 120 120" fill="none" stroke="#d4af37" stroke-width="3"><g stroke="#8a7226"><line x1="20" y1="30" x2="100" y2="30"/><line x1="20" y1="60" x2="100" y2="60"/><line x1="20" y1="90" x2="100" y2="90"/></g><path d="M40 60C52 60 52 90 64 90S76 60 88 60"/><path d="M40 60C52 60 52 30 64 30"/></svg>
+      <div><p>GitFlow es un modelo de ramas que define qué rama sirve para qué. Evita el caos cuando varias personas programan a la vez y mantiene siempre una versión estable lista para producción.</p>
+      <ul><li>Dos ramas permanentes: <code>main</code> y <code>develop</code>.</li><li>Tres ramas temporales: <code>feature</code>, <code>release</code> y <code>hotfix</code>.</li><li>Prueba el diagrama de abajo: toca cada rama.</li></ul></div></div></div>
+  </section>
+
+  <!-- IMAGEN 02: Guarda tu segunda imagen (2B y 9S en la terminal) como "gitflow-diagram.jpg" -->
+  <section class="box">
+    <span class="tag">ARCHIVO TÉCNICO</span>
+    <h2>Esquema de Flujo y Ramificación</h2>
+    <p style="color:var(--dim)">Referencia estructural de commits, fusiones (merges) y ramas paralelas.</p>
+    <figure class="holo-frame" style="margin-bottom:0">
+      <img src="gitflow-diagram.jpg" alt="2B y 9S analizando el diagrama de ramas y commits en GitFlow"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 960 300%22><rect width=%22960%22 height=%22300%22 fill=%22%23070604%22/><g stroke=%22%238a7226%22 stroke-width=%222%22 fill=%22none%22><line x1=%2280%22 y1=%2270%22 x2=%22880%22 y2=%2270%22/><line x1=%2280%22 y1=%22140%22 x2=%22880%22 y2=%22140%22/><line x1=%2280%22 y1=%22210%22 x2=%22880%22 y2=%22210%22/></g><g stroke=%22%23d4af37%22 stroke-width=%223%22 fill=%22none%22><path d=%22M180 140c40 0 40 70 80 70h180c40 0 40-70 80-70h100c40 0 40-70 80-70%22/><circle cx=%22180%22 cy=%22140%22 r=%227%22 fill=%22%23d4af37%22/><circle cx=%22350%22 cy=%22210%22 r=%227%22 fill=%22%23000%22/><circle cx=%22520%22 cy=%22140%22 r=%227%22 fill=%22%23000%22/><circle cx=%22700%22 cy=%2270%22 r=%227%22 fill=%22%23d4af37%22/></g><text x=%22480%22 y=%22275%22 fill=%22%23d4af37%22 font-family=%22monospace%22 font-size=%2214%22 text-anchor=%22middle%22>GUARDA TU IMAGEN COMO &quot;gitflow-diagram.jpg&quot; EN ESTA CARPETA</text></svg>'">
+      <figcaption class="holo-cap">
+        <span><b>ESQUEMA 02 //</b> UNIDADES 2B &amp; 9S · ARQUITECTURA DE RAMAS</span>
+        <span>ANÁLISIS DE PULL REQUESTS</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="box">
+    <span class="tag">MAPA</span>
+    <h2>Diagrama interactivo de GitFlow</h2>
+    <p style="color:var(--dim)">Toca o selecciona una rama para ver qué hace.</p>
+    <div class="svgwrap">
+      <svg viewBox="0 0 720 300" role="group" aria-label="Diagrama de ramas de GitFlow">
+        <g fill="none" stroke="#d4af37" stroke-width="2" class="flow">
+          <path d="M160 205C185 205 175 260 200 260"/><path d="M330 260C355 260 345 205 370 205"/>
+          <path d="M420 205C445 205 435 150 460 150"/><path d="M580 150C605 150 595 40 620 40"/><path d="M580 150C605 150 595 205 620 205"/>
+          <path d="M250 40C275 40 265 95 290 95"/><path d="M330 95C355 95 345 40 370 40"/>
+        </g>
+        <g id="lanes" font-family="Share Tech Mono,monospace" font-size="13" fill="#e9dfb8">
+          <g class="lane" tabindex="0" role="button" data-k="main"><line class="ln" x1="90" y1="40" x2="690" y2="40" stroke="#8a7226" stroke-width="2"/><rect x="620" y="35" width="10" height="10" fill="#d4af37"/><rect x="110" y="35" width="10" height="10" fill="#d4af37"/><text x="20" y="45">main</text></g>
+          <g class="lane" tabindex="0" role="button" data-k="hotfix"><line class="ln" x1="290" y1="95" x2="330" y2="95" stroke="#8a7226" stroke-width="2"/><rect x="305" y="90" width="10" height="10" fill="#d4af37"/><text x="270" y="122">hotfix</text></g>
+          <g class="lane" tabindex="0" role="button" data-k="release"><line class="ln" x1="460" y1="150" x2="580" y2="150" stroke="#8a7226" stroke-width="2"/><rect x="515" y="145" width="10" height="10" fill="#d4af37"/><text x="470" y="177">release</text></g>
+          <g class="lane" tabindex="0" role="button" data-k="develop"><line class="ln" x1="90" y1="205" x2="690" y2="205" stroke="#8a7226" stroke-width="2"/><rect x="110" y="200" width="10" height="10" fill="#d4af37"/><rect x="620" y="200" width="10" height="10" fill="#d4af37"/><text x="14" y="210">develop</text></g>
+          <g class="lane" tabindex="0" role="button" data-k="feature"><line class="ln" x1="200" y1="260" x2="330" y2="260" stroke="#8a7226" stroke-width="2"/><rect x="262" y="255" width="10" height="10" fill="#d4af37"/><text x="215" y="286">feature</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="info" id="info" aria-live="polite">Selecciona una rama en el mapa superior para inspeccionar su protocolo.</div>
+  </section>
+
+  <section class="box">
+    <span class="tag">TERMINAL</span>
+    <h2>Simulador de comandos</h2>
+    <p style="color:var(--dim)">Pulsa los comandos en orden para simular un flujo de trabajo real.</p>
+    <div class="term-header">
+      <span>BASH // BÚNKER-TTY01</span>
+      <span id="term-branch">RAMA: main</span>
+    </div>
+    <div class="term" id="term" aria-live="polite">$ listo para recibir comandos...</div>
+    <div class="cmds" id="cmds"></div>
+  </section>
+
+  <section class="box">
+    <span class="tag">EVALUACIÓN</span>
+    <h2>Prueba de conocimiento</h2>
+    <div id="game"></div>
+  </section>
+
+  <footer>Ricardo Calderon · Daniel Guzman · Diego Sanches · Ariel Vazco</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
