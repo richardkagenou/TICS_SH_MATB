@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Caverna del Commit</title>
+<meta name="claude:search" content="Juego de evaluación en español sobre Git, Gitflow y GitHub para cuatro jugadores por turnos. Se lanza un dado, se responde una pregunta y se ganan puntos o se pierden corazones. Estilo de caverna oscura iluminada por antorchas, con dados y piedra, inspirado en juegos de dados de fantasía.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="dice">⚅</div>
+  <h1>La Caverna del Commit</h1>
+  <p>Git, Gitflow y GitHub: baja a la cueva, lanza el dado y que no se apague tu antorcha</p>
+</header>
+
+<h2>Antes de bajar a la caverna</h2>
+<div class="grid">
+  <div class="card"><h3>Git</h3><p>Sistema de control de versiones distribuido. Guarda la historia de tu proyecto en commits.</p>
+  <ul><li><code>git init</code> crea el repositorio</li><li><code>git add</code> prepara cambios</li><li><code>git commit</code> guarda una foto</li><li><code>git merge</code> une ramas</li></ul></div>
+  <div class="card"><h3>GitHub</h3><p>Plataforma que aloja repositorios Git en la nube para trabajar en equipo.</p>
+  <ul><li><code>git push</code> sube commits</li><li><code>git pull</code> baja y une cambios</li><li>Pull Request: pides revisar y unir tu rama</li><li>Fork: tu copia de un repo ajeno</li></ul></div>
+  <div class="card"><h3>Gitflow</h3><p>Modelo de ramas con reglas claras para organizar el desarrollo y las entregas.</p>
+  <ul><li><code>main</code> solo código en producción</li><li><code>develop</code> integración del trabajo</li><li><code>feature/*</code> funciones nuevas</li><li><code>release/*</code> y <code>hotfix/*</code></li></ul></div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3>El camino de las ramas</h3>
+  <div class="flow">
+    <span class="br b-feat">feature/login</span>➜<span class="br b-dev">develop</span>➜<span class="br b-rel">release/1.0</span>➜<span class="br b-main">main</span>
+  </div>
+  <div class="flow"><span class="br b-fix">hotfix/bug</span>➜<span class="br b-main">main</span>➜<span class="br b-dev">develop</span></div>
+</div>
+
+<h2>El juego de evaluación</h2>
+<div class="game" id="game"></div>
+
+<footer>Excavado por Ricardo Calderon, Daniel Guzmán, Ariel Vazco y Diego Sanches 🔥</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

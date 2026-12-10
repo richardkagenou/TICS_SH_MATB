@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Une las tarjetas: Git, Gitflow y GitHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f4ef; --card:#fff; --ink:#1c2a33; --mute:#5d6b73; --line:#d5dbd4;
+  --git:#e2431f; --flow:#1d8a6a; --hub:#5b4bd1; --bad:#c62828;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12191e; --card:#1b252c; --ink:#e8eeea; --mute:#9aa9b1; --line:#2f3d46;
+    --git:#ff7a59; --flow:#4cc9a0; --hub:#9c90ff; --bad:#ff7b7b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12191e; --card:#1b252c; --ink:#e8eeea; --mute:#9aa9b1; --line:#2f3d46;
+  --git:#ff7a59; --flow:#4cc9a0; --hub:#9c90ff; --bad:#ff7b7b; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:56ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--c,var(--ink));background:var(--c,var(--ink));color:#fff}
+.chip[data-t="all"]{--c:var(--ink)}
+.chip[data-t="git"]{--c:var(--git)}
+.chip[data-t="flow"]{--c:var(--flow)}
+.chip[data-t="hub"]{--c:var(--hub)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#12191e}}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#12191e}
+.stats{display:flex;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span b{font-weight:800}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;width:0;background:var(--flow);transition:width .35s}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{display:flex;flex-direction:column;gap:10px}
+.card{font:inherit;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:transform .12s,border-color .12s}
+.card:hover:not(:disabled){border-color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--hub);outline-offset:2px}
+.card.term{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:15px}
+.card.sel{border-color:var(--ink);background:var(--ink);color:var(--bg);transform:translateX(4px)}
+.right .card.sel{transform:translateX(-4px)}
+.card.bad{border-color:var(--bad);animation:shake .35s}
+.card.ok{cursor:default;border-color:var(--c);background:var(--card);border-left-width:8px}
+.card.ok::after{content:attr(data-topic);font-family:"Bricolage Grotesque",sans-serif;font-size:12px;font-weight:600;color:var(--c)}
+.card.ok[data-k="git"]{--c:var(--git)}
+.card.ok[data-k="flow"]{--c:var(--flow)}
+.card.ok[data-k="hub"]{--c:var(--hub)}
+.card.ok{opacity:.8}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.end{display:none;margin-top:26px;padding:22px;border:2px solid var(--flow);border-radius:14px;background:var(--card)}
+.end.show{display:block}
+.end h2{margin:0 0 6px;font-size:24px}
+.btn{font:inherit;font-weight:700;border:0;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:10px;cursor:pointer}
+.hint{color:var(--mute);font-size:14px;margin-top:20px}
+@media (max-width:560px){.board{gap:12px}.card{padding:10px;font-size:14px}.card.term{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Une las tarjetas</h1>
+  <p class="sub">Toca un término de la izquierda y luego su definición de la derecha. Git, Gitflow y GitHub en una sola partida.</p>
+
+  <div class="bar">
+    <div class="chips" role="group" aria-label="Tema">
+      <button class="chip" data-t="all" aria-pressed="true">Todos</button>
+      <button class="chip" data-t="git" aria-pressed="false">Git</button>
+      <button class="chip" data-t="flow" aria-pressed="false">Gitflow</button>
+      <button class="chip" data-t="hub" aria-pressed="false">GitHub</button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span>Parejas <b id="ok">0</b>/<b id="total">0</b></span>
+      <span>Fallos <b id="bad">0</b></span>
+    </div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <div class="board">
+    <div class="col left" id="left"></div>
+    <div class="col right" id="right"></div>
+  </div>
+
+  <div class="end" id="end" role="status">
+    <h2 id="endTitle"></h2>
+    <p id="endMsg" style="margin:0 0 14px"></p>
+    <button class="btn" id="again">Jugar otra ronda</button>
+  </div>
+  <p class="hint">Cada ronda toma hasta 6 parejas al azar. Cambia de tema para practicar solo uno.</p>
+</main>
+
+<script>
+const DATA = [
+  {k:"git", t:"git init", d:"Crea un repositorio nuevo en la carpeta actual."},
+  {k:"git", t:"git add", d:"Prepara archivos para incluirlos en el próximo commit."},
+  {k:"git", t:"git commit", d:"Guarda una instantánea de los cambios preparados."},
+  {k:"git", t:"git push", d:"Envía tus commits al repositorio remoto."},
+  {k:"git", t:"git merge", d:"Une el historial de una rama con el de otra."},
+  {k:"flow", t:"main", d:"Rama que solo contiene versiones publicadas en producción."},
+  {k:"flow", t:"develop", d:"Rama de integración donde se junta el trabajo de la próxima versión."},
+  {k:"flow", t:"feature/*", d:"Rama para una funcionalidad nueva; nace de develop y vuelve a develop."},
+  {k:"flow", t:"release/*", d:"Rama para preparar una versión: últimos ajustes antes de publicar."},
+  {k:"flow", t:"hotfix/*", d:"Corrección urgente que nace de main y se fusiona en main y develop."},
+  {k:"hub", t:"Pull request", d:"Solicitud para revisar y fusionar tus cambios en otra rama."},
+  {k:"hub", t:"Fork", d:"Copia de un repositorio ajeno dentro de tu cuenta."},
+  {k:"hub", t:"Issue", d:"Tarea, error o idea que se discute y se sigue en el repositorio."},
+  {k:"hub", t:"GitHub Actions", d:"Automatiza pruebas y despliegues con flujos de trabajo."},
+  {k:"hub", t:"Branch protection", d:"Regla que impide subir directo a una rama sin revisión."}
+];
+const NAMES = {git:"Git", flow:"Gitflow", hub:"GitHub"};
+const $ = id => document.getElementById(id);
+let topic = "all", round = [], matched = 0, fails = 0, selL = null, selR = null, busy = false;
+
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+function mk(item, side){
+  const b = document.createElement("button");
+  b.className = "card" + (side==="L" ? " term" : "");
+  b.textContent = side==="L" ? item.t : item.d;
+  b.dataset.id = item.t;
+  b.dataset.k = item.k;
+  b.dataset.topic = NAMES[item.k];
+  b.addEventListener("click", () => pick(b, side));
+  return b;
+}
+
+function start(){
+  const pool = DATA.filter(x => topic==="all" || x.k===topic);
+  round = shuffle(pool).slice(0, 6);
+  matched = 0; fails = 0; selL = selR = null; busy = false;
+  $("left").replaceChildren(...shuffle(round).map(i => mk(i,"L")));
+  $("right").replaceChildren(...shuffle(round).map(i => mk(i,"R")));
+  $("end").classList.remove("show");
+  update();
+}
+
+function update(){
+  $("ok").textContent = matched;
+  $("total").textContent = round.length;
+  $("bad").textContent = fails;
+  $("bar").style.width = (matched/round.length*100) + "%";
+}
+
+function pick(b, side){
+  if (busy || b.classList.contains("ok")) return;
+  if (side==="L"){ if (selL) selL.classList.remove("sel"); selL = b; }
+  else { if (selR) selR.classList.remove("sel"); selR = b; }
+  b.classList.add("sel");
+  if (selL && selR) check();
+}
+
+function check(){
+  busy = true;
+  const l = selL, r = selR;
+  if (l.dataset.id === r.dataset.id){
+    [l,r].forEach(c => { c.classList.remove("sel"); c.classList.add("ok"); c.disabled = true; });
+    matched++; selL = selR = null; busy = false; update();
+    if (matched === round.length) finish();
+  } else {
+    fails++; update();
+    [l,r].forEach(c => c.classList.add("bad"));
+    setTimeout(() => {
+      [l,r].forEach(c => c.classList.remove("bad","sel"));
+      selL = selR = null; busy = false;
+    }, 450);
+  }
+}
+
+function finish(){
+  $("endTitle").textContent = fails === 0 ? "¡Ronda perfecta!" : "¡Ronda completa!";
+  $("endMsg").textContent = fails === 0
+    ? "Uniste todas las parejas sin ningún fallo."
+    : "Uniste todas las parejas con " + fails + (fails===1 ? " fallo." : " fallos.") + " Prueba otra ronda para mejorar.";
+  $("end").classList.add("show");
+  $("end").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  topic = c.dataset.t;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===c ? "true" : "false"));
+  start();
+}));
+$("again").addEventListener("click", start);
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+Abigail Cuzco, Juan Flores, Joseph Carchi, Sebastian Yanque
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git, GitHub y Git Flow: aprende jugando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=JetBrains+Mono:wght@500&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120f26;--card:#1d1840;--bd:#352d6b;--tx:#f1eeff;--mu:#b3abe0;--pink:#ff4d8d;--cy:#2dd4ff;--lime:#b6f33d;--amb:#ffb020;--vio:#a37bff;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);font:17px/1.65 Nunito,system-ui,sans-serif;background:var(--bg) radial-gradient(circle at 1px 1px,#2a2358 1px,transparent 0) 0 0/26px 26px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.w{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{padding:70px 0 40px}
+.term{background:#0b0919;border:2px solid var(--bd);border-radius:14px;padding:18px 22px;margin-bottom:28px;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
+.dots{display:flex;gap:7px;margin-bottom:14px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.dots i:nth-child(2){background:var(--amb)}.dots i:nth-child(3){background:var(--lime)}
+.cmd{font-size:clamp(.95rem,4.2vw,1.5rem);color:var(--lime)}
+.cmd s{text-decoration:none;color:var(--mu)}
+.type{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;width:0;border-right:3px solid var(--lime);animation:ty 2.4s steps(29) .5s forwards,bl .7s step-end infinite}
+@keyframes ty{to{width:29ch}}
+@keyframes bl{50%{border-color:transparent}}
+.hero h1{font-size:clamp(2.4rem,9vw,5rem);line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:inline-block;padding:0 .18em;border-radius:.18em;transform:rotate(-2deg)}
+.hero p{color:var(--mu);max-width:54ch;margin:18px 0 0;font-size:1.1rem}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+nav a{padding:9px 18px;border-radius:99px;font-weight:700;text-decoration:none;color:#120f26;font-size:.95rem}
+nav a:hover,nav a:focus-visible{transform:translateY(-3px);outline:2px solid var(--tx)}
+section{padding:44px 0 6px;position:relative}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ic{font-size:2rem;width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:var(--c);flex:none}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.25rem;margin:28px 0 10px;color:var(--cy)}
+p{margin:0 0 12px;max-width:66ch}
+b{color:#fff}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:14px 0}
+.tile{background:var(--card);border:2px solid var(--c);border-radius:16px;padding:14px;box-shadow:5px 5px 0 var(--c)}
+.tile b{display:block;font-size:1.05rem}
+.tile small{color:var(--mu);display:block;margin-top:4px;line-height:1.4}
+.ar{align-self:center;text-align:center;color:var(--mu);font-size:.78rem;line-height:1.2}
+.ar b{display:block;color:var(--amb);font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cc{background:var(--card);border:2px solid var(--bd);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.cc code{display:block;color:var(--c);font-size:.88rem;margin-bottom:4px;word-break:break-word}
+.cc span{color:var(--mu);font-size:.95rem;line-height:1.45;display:block}
+pre{background:#0b0919;border:2px solid var(--bd);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.6;font-size:.85rem;color:var(--lime);margin:12px 0 18px}
+.rama{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--c);border-radius:14px;padding:12px 16px;margin:10px 0}
+.rama code{background:var(--c);color:#120f26;padding:3px 10px;border-radius:8px;white-space:nowrap;font-size:.85rem}
+.rama span{color:var(--mu);font-size:.97rem;line-height:1.5}
+.dg{background:#0b0919;border:2px solid var(--bd);border-radius:16px;padding:12px;margin:18px 0;overflow-x:auto}
+.dg svg{min-width:640px;width:100%;height:auto;display:block}
+.dg text{fill:var(--tx);font:700 13px Nunito,sans-serif}
+.dg path.l{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.dg.in path.l{stroke-dashoffset:0}
+.dg circle{opacity:0;transition:opacity .4s 1.2s}.dg.in circle{opacity:1}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.rules div{background:var(--card);border-radius:12px;padding:12px;border:2px dashed var(--c);font-size:.93rem;line-height:1.45}
+.rules b{color:var(--c);display:block;margin-bottom:2px}
+.game{background:linear-gradient(160deg,#241d52,#1a1540);border:3px solid var(--c);border-radius:20px;padding:22px;margin:20px 0 30px;box-shadow:8px 8px 0 var(--c)}
+.game h3{margin:0 0 6px;color:var(--tx);font-size:1.4rem}
+.game>p{color:var(--mu)}
+.q{margin:20px 0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;padding:11px 15px;margin:7px 0;background:#120f26;color:var(--tx);border:2px solid var(--bd);border-radius:12px;font:inherit;font-size:.97rem;cursor:pointer;transition:transform .12s}
+.opt:hover:not(:disabled),.opt:focus-visible{transform:translateX(5px);border-color:var(--cy);outline:none}
+.opt:disabled{cursor:default}
+.opt.ok,.opt.done{border-color:var(--lime);background:#26391a;color:#e9ffc2}
+.opt.bad{border-color:var(--bad);background:#43202a;animation:sh .3s}
+.opt.sel{border-color:var(--amb);background:#3d3015}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{font-size:.92rem;color:var(--mu)}
+.score{font-weight:800;margin-top:12px;color:var(--amb);font-size:1.05rem;min-height:1.6em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{padding:9px 18px;border-radius:99px;border:0;background:var(--c);color:#120f26;font:700 .95rem Nunito,sans-serif;cursor:pointer;margin-top:10px}
+ol.hecho{padding-left:22px;margin:10px 0}
+ol.hecho code{color:var(--lime)}
+#xp{position:fixed;right:14px;bottom:14px;z-index:9;background:var(--amb);color:#120f26;font-weight:800;padding:9px 16px;border-radius:99px;box-shadow:4px 4px 0 #000;font-size:.95rem}
+.cf{position:fixed;top:50%;left:50%;font-size:1.6rem;pointer-events:none;z-index:20;animation:cf 1.4s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+footer{padding:30px 0 90px;color:var(--mu);font-size:.9rem;text-align:center}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.ar b{transform:rotate(90deg)}.rules,.cols{grid-template-columns:1fr}.rama{flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){.type{animation:none;width:29ch;border:0}.dg path.l{transition:none;stroke-dashoffset:0}.dg circle{opacity:1;transition:none}.cf{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+<div class="term" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="cmd"><s>$</s> <span class="type mono">git commit -m "¡Aprendí Git!"</span></div></div>
+<h1>Git, <span style="background:var(--cy);color:#120f26">GitHub</span> y <span style="background:var(--lime);color:#120f26">Git Flow</span></h1>
+<p>Aprende cómo se guarda la historia de un proyecto, cómo se comparte en la nube y cómo un equipo se organiza con ramas. Al final, juega para ganar puntos.</p>
+<nav aria-label="Secciones"><a href="#git" style="background:var(--pink)">🧠 Git</a><a href="#github" style="background:var(--cy)">☁️ GitHub</a><a href="#gitflow" style="background:var(--lime)">🌿 Git Flow</a><a href="#juegos" style="background:var(--amb)">🎮 Juegos</a></nav>
+</div></header>
+ 
+<main class="w">
+<section id="git" style="--c:var(--pink)">
+<div class="sh"><div class="ic">🧠</div><h2>Git</h2></div>
+<p><b>Git</b> es un sistema de control de versiones: guarda el historial de cambios de tu proyecto para que puedas volver atrás, comparar versiones y trabajar en equipo sin pisarse los archivos. Funciona en tu computadora, sin internet.</p>
+<h3>El camino de un cambio</h3>
+<div class="flow">
+<div class="tile" style="--c:var(--cy)"><b>📝 Directorio de trabajo</b><small>Aquí editas tus archivos.</small></div>
+<div class="ar"><b>→</b>git add</div>
+<div class="tile" style="--c:var(--amb)"><b>📦 Staging</b><small>Cambios preparados para guardar.</small></div>
+<div class="ar"><b>→</b>git commit</div>
+<div class="tile" style="--c:var(--lime)"><b>🗄️ Repositorio</b><small>Historial guardado.</small></div>
+</div>
+<h3>Comandos básicos</h3>
+<div class="grid">
+<div class="cc" style="--c:var(--pink)"><code>git init</code><span>Crea un repositorio nuevo en la carpeta.</span></div>
+<div class="cc" style="--c:var(--cy)"><code>git status</code><span>Muestra qué archivos cambiaron.</span></div>
+<div class="cc" style="--c:var(--amb)"><code>git add .</code><span>Pasa todos los cambios a staging.</span></div>
+<div class="cc" style="--c:var(--lime)"><code>git commit -m "mensaje"</code><span>Guarda una versión con una explicación.</span></div>
+<div class="cc" style="--c:var(--vio)"><code>git log --oneline</code><span>Lista el historial de commits.</span></div>
+<div class="cc" style="--c:var(--pink)"><code>git branch</code><span>Lista o crea ramas.</span></div>
+<div class="cc" style="--c:var(--cy)"><code>git checkout -b rama</code><span>Crea una rama y cambia a ella.</span></div>
+<div class="cc" style="--c:var(--amb)"><code>git merge rama</code><span>Une los cambios de otra rama.</span></div>
+</div>
+<pre>git init
+git add .
+git commit -m "Primer commit"</pre>
+</section>
+ 
+<section id="github" style="--c:var(--cy)">
+<div class="sh"><div class="ic">☁️</div><h2>GitHub</h2></div>
+<p><b>GitHub</b> es un sitio web que aloja repositorios de Git en la nube. Git es la herramienta; GitHub es el lugar donde compartes tu repositorio para respaldarlo, colaborar y revisar código.</p>
+<h3>Palabras clave</h3>
+<div class="grid">
+<div class="cc" style="--c:var(--cy)"><code>remote / origin</code><span>Copia de tu proyecto en GitHub.</span></div>
+<div class="cc" style="--c:var(--pink)"><code>clone</code><span>Descarga una copia completa de un repositorio.</span></div>
+<div class="cc" style="--c:var(--lime)"><code>push</code><span>Sube tus commits a GitHub.</span></div>
+<div class="cc" style="--c:var(--amb)"><code>pull</code><span>Trae y une los cambios de GitHub.</span></div>
+<div class="cc" style="--c:var(--vio)"><code>fork</code><span>Copia de un repositorio ajeno en tu cuenta.</span></div>
+<div class="cc" style="--c:var(--cy)"><code>pull request</code><span>Pide que revisen tus cambios y los unan.</span></div>
+</div>
+<pre>git remote add origin https://github.com/usuario/proyecto.git
+git push -u origin main
+git pull origin main
+git clone https://github.com/usuario/proyecto.git</pre>
+</section>
+ 
+<section id="gitflow" style="--c:var(--lime)">
+<div class="sh"><div class="ic">🌿</div><h2>Git Flow</h2></div>
+<p><b>Git Flow</b> es una forma de organizar las ramas con reglas claras: cada tipo de trabajo tiene su propia rama. Sirve en proyectos con versiones o entregas planificadas.</p>
+<h3>Las 5 ramas</h3>
+<div class="rama" style="--c:var(--cy)"><code>main</code><span>Código estable, el que se entrega. Cada punto es una versión publicada.</span></div>
+<div class="rama" style="--c:var(--lime)"><code>develop</code><span>Rama de integración: aquí se juntan las funcionalidades terminadas.</span></div>
+<div class="rama" style="--c:var(--vio)"><code>feature/nombre</code><span>Una funcionalidad nueva. Nace de develop y vuelve a develop.</span></div>
+<div class="rama" style="--c:var(--amb)"><code>release/1.0</code><span>Prepara una versión con pruebas finales. Nace de develop y se une a main y a develop.</span></div>
+<div class="rama" style="--c:var(--pink)"><code>hotfix/nombre</code><span>Arreglo urgente de un error en producción. Nace de main y se une a main y a develop.</span></div>
+ 
+<div class="dg" id="dg"><svg viewBox="0 0 720 260" role="img" aria-label="Diagrama de ramas de Git Flow">
+<g stroke-width="4" fill="none" stroke-linecap="round">
+<path class="l" pathLength="1" d="M70 30H690" stroke="#2dd4ff"/>
+<path class="l" pathLength="1" d="M70 180H690" stroke="#b6f33d"/>
+<path class="l" pathLength="1" d="M150 180V230H290V180" stroke="#a37bff"/>
+<path class="l" pathLength="1" d="M400 180V130H500L520 30" stroke="#ffb020"/>
+<path class="l" pathLength="1" d="M500 130L520 180" stroke="#ffb020"/>
+<path class="l" pathLength="1" d="M600 30V80H650V30" stroke="#ff4d8d"/>
+<path d="M650 80L670 180" stroke="#ff4d8d" stroke-dasharray="5 6" opacity=".7"/>
+</g>
+<g fill="#fff"><circle cx="150" cy="180" r="6"/><circle cx="290" cy="180" r="6"/><circle cx="400" cy="180" r="6"/><circle cx="520" cy="180" r="6"/><circle cx="670" cy="180" r="6"/><circle cx="520" cy="30" r="6"/><circle cx="600" cy="30" r="6"/><circle cx="650" cy="30" r="6"/></g>
+<text x="4" y="35">main</text><text x="4" y="185">develop</text>
+<text x="170" y="252">feature/login</text><text x="408" y="122">release/1.0</text><text x="545" y="72">hotfix</text>
+<text x="522" y="20" style="font-size:11px">v1.0</text><text x="652" y="20" style="font-size:11px">v1.0.1</text>
+</svg></div>
+ 
+<h3>Reglas de oro</h3>
+<div class="rules">
+<div style="--c:var(--vio)"><b>Feature</b>develop → feature → develop</div>
+<div style="--c:var(--amb)"><b>Release</b>develop → release → main y develop, con etiqueta de versión</div>
+<div style="--c:var(--pink)"><b>Hotfix</b>main → hotfix → main y develop</div>
+</div>
+<pre># Nueva funcionalidad
+git checkout develop
+git checkout -b feature/login
+git add .
+git commit -m "Agrega formulario de login"
+git checkout develop
+git merge feature/login
+ 
+# Publicar una versión
+git checkout -b release/1.0 develop
+git checkout main
+git merge release/1.0
+git tag v1.0
+git checkout develop
+git merge release/1.0</pre>
+<p>También existe la extensión <code>git flow</code> (por ejemplo <code>git flow feature start login</code>) que automatiza estos pasos.</p>
+</section>
+ 
+<section id="juegos" style="--c:var(--amb)">
+<div class="sh"><div class="ic">🎮</div><h2>Juegos de evaluación</h2></div>
+<p>Cada acierto vale 10 XP. Mira tu puntaje en la esquina. ¡Intenta llegar al máximo!</p>
+ 
+<div class="game" style="--c:var(--pink)"><h3>🧩 Juego 1: Quiz</h3><div id="quiz"></div><div class="score" id="qscore" aria-live="polite"></div></div>
+ 
+<div class="game" style="--c:var(--cy)"><h3>🔗 Juego 2: Une comando y función</h3>
+<p>Toca un comando y luego su función.</p>
+<div class="cols"><div id="ml"></div><div id="mr"></div></div>
+<div class="score" id="mscore" aria-live="polite"></div><button class="btn" id="mreset">Reiniciar</button></div>
+ 
+<div class="game" style="--c:var(--lime)"><h3>🔢 Juego 3: Ordena los pasos</h3>
+<p>Crear y unir una funcionalidad con Git Flow. Toca los pasos en el orden correcto.</p>
+<ol class="hecho" id="ohecho"></ol><div id="opool"></div>
+<div class="score" id="oscore" aria-live="polite"></div><button class="btn" id="oreset">Reiniciar</button></div>
+ 
+<div class="game" style="--c:var(--amb)"><h3>✅ Juego 4: Verdadero o falso</h3><div id="vf"></div><div class="score" id="vscore" aria-live="polite"></div></div>
+</section>
+</main>
+<footer>Hecho para aprender Git, GitHub y Git Flow 💜</footer>
+<div id="xp" aria-live="polite">⭐ 0 / 230 XP</div>
+ 
+<script>
+const $=s=>document.querySelector(s);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let xp=0;
+function plus(n){xp+=n;$('#xp').textContent='⭐ '+xp+' / 230 XP'+(xp>=230?' 🏆':'')}
+function boom(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','✨','⭐','💜','🌿'][i%5];
+    s.style.setProperty('--x',(Math.random()*700-350)+'px');s.style.setProperty('--y',(Math.random()*600-400)+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}
+}
+function choice(box,items,out){
+  let hits=0,done=0;
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='q';d.innerHTML='<p></p><div></div><div class="fb"></div>';
+    d.firstChild.textContent=it.q;const fb=d.querySelector('.fb'),w=d.children[1];
+    it.o.forEach((t,i)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=t;
+      b.onclick=()=>{
+        [...w.children].forEach((x,k)=>{x.disabled=true;if(k===it.a)x.classList.add('ok')});
+        if(i===it.a){hits++;plus(10)}else b.classList.add('bad');
+        fb.textContent=(i===it.a?'¡Correcto! ':'Casi. ')+it.e;
+        if(++done===items.length){$(out).textContent='Resultado: '+hits+' de '+items.length+(hits===items.length?' 🏆 ¡Perfecto!':hits>=items.length*.7?' 👏 Muy bien':' 📚 Repasa la guía e inténtalo otra vez');if(hits===items.length)boom()}
+      };
+      w.appendChild(b);
+    });
+    $(box).appendChild(d);
+  });
+}
+choice('#quiz',[
+{q:'¿Qué es Git?',o:['Un sitio web para alojar código','Un sistema de control de versiones','Un lenguaje de programación'],a:1,e:'Guarda el historial de cambios y funciona en tu computadora.'},
+{q:'¿Qué comando guarda una versión en el historial?',o:['git add','git push','git commit'],a:2,e:'git add prepara los cambios; git commit los guarda.'},
+{q:'¿Qué hace git push?',o:['Sube tus commits al repositorio remoto','Descarga cambios de GitHub','Crea una rama nueva'],a:0,e:'Push envía tus commits locales a GitHub.'},
+{q:'¿De qué rama nace una rama feature en Git Flow?',o:['main','develop','hotfix'],a:1,e:'Las funcionalidades nacen de develop y vuelven a develop.'},
+{q:'Hay un error urgente en producción. ¿Qué rama creas?',o:['feature/error','release/error','hotfix/error'],a:2,e:'Hotfix nace de main y se une a main y a develop.'},
+{q:'¿Qué es un Pull Request?',o:['Una solicitud para revisar y unir cambios','Un comando para clonar un repositorio','Una copia de un repo en tu cuenta'],a:0,e:'Es la forma de pedir que revisen tus cambios antes de unirlos.'}
+],'#qscore');
+choice('#vf',[
+{q:'Git y GitHub son lo mismo.',o:['Verdadero','Falso'],a:1,e:'Git es la herramienta; GitHub es un servicio en la nube que usa Git.'},
+{q:'Git necesita internet para hacer commits.',o:['Verdadero','Falso'],a:1,e:'Los commits se guardan localmente; internet solo hace falta para push y pull.'},
+{q:'En Git Flow, main contiene el código estable que se entrega.',o:['Verdadero','Falso'],a:0,e:'Cada punto de main es una versión publicada.'},
+{q:'Una rama release se une solo a develop.',o:['Verdadero','Falso'],a:1,e:'Se une a main (con etiqueta) y también a develop.'}
+],'#vscore');
+ 
+const pares=[['git init','Crea un repositorio nuevo'],['git add .','Pasa los cambios a staging'],['git commit -m','Guarda una versión con mensaje'],['git push','Sube commits a GitHub'],['git pull','Trae cambios desde GitHub'],['git merge','Une los cambios de una rama'],['git clone','Descarga una copia de un repositorio']];
+let sel=null,ok=0,mDone=false;
+function matchInit(){
+  sel=null;ok=0;$('#mscore').textContent='';
+  const L=$('#ml'),R=$('#mr');L.innerHTML='';R.innerHTML='';
+  const mk=(box,t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.dataset.k=k;box.appendChild(b);return b};
+  mix(pares.map((_,i)=>i)).forEach(i=>mk(L,pares[i][0],i).onclick=e=>{
+    if(e.target.classList.contains('done'))return;
+    [...L.children].forEach(x=>x.classList.remove('sel'));e.target.classList.add('sel');sel=e.target});
+  mix(pares.map((_,i)=>i)).forEach(i=>mk(R,pares[i][1],i).onclick=e=>{
+    const t=e.target;if(!sel||t.classList.contains('done'))return;
+    if(sel.dataset.k===t.dataset.k){sel.classList.remove('sel');sel.classList.add('done');t.classList.add('done');sel=null;
+      if(!mDone)plus(10);
+      if(++ok===pares.length){mDone=true;$('#mscore').textContent='🏆 ¡Completaste todas las parejas!';boom()}}
+    else{t.classList.add('bad');setTimeout(()=>t.classList.remove('bad'),400);$('#mscore').textContent='Esa pareja no coincide. Intenta otra vez.'}
+  });
+}
+$('#mreset').onclick=matchInit;matchInit();
+ 
+const pasos=['git checkout develop','git checkout -b feature/login','git add .','git commit -m "Agrega login"','git checkout develop','git merge feature/login'];
+let nx=0,oDone=false;
+function ordInit(){
+  nx=0;$('#ohecho').innerHTML='';$('#oscore').textContent='';
+  const P=$('#opool');P.innerHTML='';
+  mix(pasos.map((_,i)=>i)).forEach(i=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML='<code></code>';b.firstChild.textContent=pasos[i];
+    b.onclick=()=>{
+      if(pasos[i]===pasos[nx]){
+        const li=document.createElement('li');li.innerHTML='<code></code>';li.firstChild.textContent=pasos[i];$('#ohecho').appendChild(li);
+        b.remove();nx++;if(!oDone)plus(10);
+        if(nx===pasos.length){oDone=true;$('#oscore').textContent='🏆 ¡Orden correcto! Así se integra una funcionalidad.';boom()}
+      }else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);$('#oscore').textContent='Ese no es el siguiente paso.'}
+    };
+    P.appendChild(b);
+  });
+}
+$('#oreset').onclick=ordInit;ordInit();
+ 
+const dg=$('#dg');
+if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){dg.classList.add('in');o.disconnect()}},{threshold:.4}).observe(dg)}else dg.classList.add('in');
+</script>
+</body>
+</html>
+ 

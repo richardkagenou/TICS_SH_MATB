@@ -1,0 +1,636 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aula Git</title>
+<meta name="claude:search" content="Curso interactivo en español sobre Git, GitHub y GitFlow. Cada tema tiene una pantalla para aprender con texto breve y una pantalla de juego de evaluación: elegir comandos, unir conceptos y ordenar pasos. Parecido a un tutorial o quiz de control de versiones.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: barra superior fija con pestañas por tema; cada tema tiene una pantalla "Aprender" y una "Jugar".
+   Color: un tono por tema (Git naranja, GitHub índigo, GitFlow verde azulado) sobre neutros fríos. */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --fg:#13202a; --muted:#53636f; --line:#d8e0e6; --code:#e9eff3;
+  --git:#c2410c; --gh:#4f46e5; --gf:#0f766e; --warn:#a16207;
+  --ok:#15803d; --ok-bg:#e3f4e8; --bad:#b91c1c; --bad-bg:#fbe6e6; --on:#ffffff;
+  --c:var(--gf);
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1418; --surface:#141d23; --fg:#e7eef2; --muted:#9fb0bb; --line:#26343d; --code:#1b272e;
+    --git:#fb923c; --gh:#a5b4fc; --gf:#5eead4; --warn:#facc15;
+    --ok:#4ade80; --ok-bg:#12301d; --bad:#f87171; --bad-bg:#3a1717; --on:#0d1418; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1418; --surface:#141d23; --fg:#e7eef2; --muted:#9fb0bb; --line:#26343d; --code:#1b272e;
+  --git:#fb923c; --gh:#a5b4fc; --gf:#5eead4; --warn:#facc15;
+  --ok:#4ade80; --ok-bg:#12301d; --bad:#f87171; --bad-bg:#3a1717; --on:#0d1418; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.3rem;font-weight:700;margin-bottom:12px}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0 0 12px;max-width:65ch}
+a{color:inherit}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--code);padding:2px 6px;border-radius:5px;word-break:break-word}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:20px;padding-block:10px}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.1rem;text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:500;font-size:.95rem;color:var(--muted);white-space:nowrap}
+.tabs a.on{color:var(--on);background:var(--tc,var(--fg))}
+.tabs a[data-t="inicio"]{--tc:var(--fg)}
+.tabs a[data-t="git"]{--tc:var(--git)}
+.tabs a[data-t="github"]{--tc:var(--gh)}
+.tabs a[data-t="gitflow"]{--tc:var(--gf)}
+.tabs a[data-t="inicio"].on{color:var(--bg)}
+
+main{max-width:900px;margin:0 auto;padding-block:28px 72px}
+section.view{display:flex;flex-direction:column;gap:30px}
+.topic-git{--c:var(--git)} .topic-github{--c:var(--gh)} .topic-gitflow{--c:var(--gf)}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--c);margin-bottom:6px}
+.head{display:flex;flex-direction:column;gap:10px}
+.lead{font-size:1.1rem;color:var(--muted)}
+.sub{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.sub a{padding:8px 16px;text-decoration:none;font-weight:500;font-size:.95rem}
+.sub a.on{background:var(--c);color:var(--on)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid > *{min-width:0}
+.panel p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.flow > *{min-width:0}
+.link{text-align:center;color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:2px;align-items:center}
+.link span{font-size:1.3rem;line-height:1}
+@media (max-width:680px){.flow{grid-template-columns:1fr}.link span{transform:rotate(90deg)}}
+
+.cmds{border-top:1px solid var(--line)}
+.cmds .row{display:grid;grid-template-columns:minmax(0,17rem) 1fr;gap:6px 16px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cmds .row > *{min-width:0}
+@media (max-width:560px){.cmds .row{grid-template-columns:1fr}}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+ol.steps{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:6px}
+ul.plain{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px}
+
+.diagram{overflow-x:auto}
+.diagram svg{display:block;min-width:560px;width:100%;height:auto}
+.guide{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+.br{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.b-main{stroke:var(--git);fill:var(--git)} .b-dev{stroke:var(--gh);fill:var(--gh)}
+.b-feat{stroke:var(--gf);fill:var(--gf)} .b-rel{stroke:var(--warn);fill:var(--warn)} .b-hot{stroke:var(--bad);fill:var(--bad)}
+.dot{stroke:var(--surface);stroke-width:2}
+.lb{fill:var(--muted);font:600 11px var(--font-mono)}
+.tag{fill:var(--fg);font:600 11px var(--font-mono);text-anchor:middle}
+
+.home-hero{display:flex;flex-direction:column;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cards > *{min-width:0}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .kicker{margin:0}
+.card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.best{font-size:.85rem;color:var(--muted)}
+
+.btn{display:inline-block;background:var(--c);color:var(--on);border:1px solid var(--c);border-radius:8px;padding:9px 16px;font:600 .95rem var(--font-body);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.game{display:flex;flex-direction:column;gap:16px}
+.meter{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted)}
+.track{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:var(--c);transition:width .25s}
+.q{font-family:var(--font-display);font-size:1.25rem;font-weight:500;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;font:500 .95rem var(--font-mono);cursor:pointer;word-break:break-word}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.note{padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--code)}
+.note.ok{border-color:var(--ok)} .note.bad{border-color:var(--bad)}
+.result{text-align:center;padding:28px 18px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.result .big{font:700 3.2rem var(--font-display);color:var(--c);line-height:1}
+.result p{margin:0}
+
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match > div{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:480px){.match{grid-template-columns:1fr}}
+.m{text-align:left;padding:11px 13px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;font:500 .93rem var(--font-body);cursor:pointer}
+.m.term{font-family:var(--font-mono);font-weight:500}
+.m:hover:not(:disabled){border-color:var(--c)}
+.m.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.m.done{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.m.wrong{border-color:var(--bad);background:var(--bad-bg)}
+@media (prefers-reduced-motion:no-preference){.m.wrong{animation:shake .3s}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.order{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.order > div{min-width:0}
+@media (max-width:640px){.order{grid-template-columns:1fr}}
+.order h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
+.slots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;gap:10px;align-items:center;min-height:46px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
+.slot .n{font:600 .85rem var(--font-mono);color:var(--muted);width:1.2rem;flex:none}
+.slot button,.pool button{flex:1;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:8px 10px;font:500 .92rem var(--font-body);cursor:pointer}
+.pool{display:flex;flex-direction:column;gap:8px}
+.pool button:hover{border-color:var(--c)}
+.slot.ok{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}
+.slot.bad{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
+.slot.ok button,.slot.bad button{background:transparent;border-color:transparent;cursor:default}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<header class="top">
+  <div class="bar gut">
+    <a class="brand" href="#inicio">Aula Git</a>
+    <nav class="tabs" aria-label="Temas">
+      <a href="#inicio" data-t="inicio">Inicio</a>
+      <a href="#git" data-t="git">Git</a>
+      <a href="#github" data-t="github">GitHub</a>
+      <a href="#gitflow" data-t="gitflow">GitFlow</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gut">
+
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="home-hero">
+    <h1>Git, GitHub y GitFlow</h1>
+    <p class="lead">Aprende cada tema en una pantalla corta y comprueba lo que sabes con un juego.</p>
+  </div>
+  <div class="cards">
+    <article class="panel card topic-git">
+      <div class="kicker">Tema 1</div>
+      <h2 style="margin:0">Git</h2>
+      <p class="muted">Guarda el historial de tu proyecto en tu computadora.</p>
+      <div class="best" data-best="git">Sin jugar</div>
+      <div class="actions"><a class="btn" href="#git">Aprender</a><a class="btn ghost" href="#git-juego">Jugar</a></div>
+    </article>
+    <article class="panel card topic-github">
+      <div class="kicker">Tema 2</div>
+      <h2 style="margin:0">GitHub</h2>
+      <p class="muted">Comparte repositorios y colabora con otras personas.</p>
+      <div class="best" data-best="github">Sin jugar</div>
+      <div class="actions"><a class="btn" href="#github">Aprender</a><a class="btn ghost" href="#github-juego">Jugar</a></div>
+    </article>
+    <article class="panel card topic-gitflow">
+      <div class="kicker">Tema 3</div>
+      <h2 style="margin:0">GitFlow</h2>
+      <p class="muted">Organiza las ramas para publicar versiones sin caos.</p>
+      <div class="best" data-best="gitflow">Sin jugar</div>
+      <div class="actions"><a class="btn" href="#gitflow">Aprender</a><a class="btn ghost" href="#gitflow-juego">Jugar</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- GIT: APRENDER -->
+<section class="view topic-git" id="v-git" hidden>
+  <div class="head">
+    <div class="kicker">Tema 1</div>
+    <h1>Git</h1>
+    <div class="sub"><a class="on" href="#git">Aprender</a><a href="#git-juego">Jugar</a></div>
+  </div>
+
+  <div>
+    <h2>Qué es</h2>
+    <p>Git es un sistema de control de versiones. Guarda el historial de tu proyecto para que puedas volver atrás, comparar cambios y trabajar en paralelo.</p>
+    <p>Funciona en tu computadora, sin internet.</p>
+  </div>
+
+  <div>
+    <h2>Las tres áreas</h2>
+    <div class="flow">
+      <div class="panel"><h3>Directorio de trabajo</h3><p class="muted">Donde editas tus archivos.</p></div>
+      <div class="link"><span>→</span><code>git add</code></div>
+      <div class="panel"><h3>Área de preparación</h3><p class="muted">Los cambios elegidos para el próximo commit.</p></div>
+      <div class="link"><span>→</span><code>git commit</code></div>
+      <div class="panel"><h3>Repositorio</h3><p class="muted">El historial de commits guardado.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Comandos esenciales</h2>
+    <div class="cmds">
+      <div class="row"><code>git init</code><span>Empieza un repositorio en la carpeta actual.</span></div>
+      <div class="row"><code>git clone URL</code><span>Copia un repositorio remoto a tu equipo.</span></div>
+      <div class="row"><code>git status</code><span>Muestra qué cambió y qué está preparado.</span></div>
+      <div class="row"><code>git add .</code><span>Prepara todos los cambios.</span></div>
+      <div class="row"><code>git commit -m "mensaje"</code><span>Guarda los cambios preparados.</span></div>
+      <div class="row"><code>git log --oneline</code><span>Lista los commits en una línea cada uno.</span></div>
+      <div class="row"><code>git switch -c rama</code><span>Crea una rama y se mueve a ella.</span></div>
+      <div class="row"><code>git merge rama</code><span>Trae a la rama actual los cambios de otra.</span></div>
+      <div class="row"><code>git restore archivo</code><span>Descarta cambios sin guardar de un archivo.</span></div>
+      <div class="row"><code>git stash</code><span>Guarda cambios temporalmente, sin commit.</span></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Un buen commit</h2>
+    <ul class="plain">
+      <li>Hace una sola cosa.</li>
+      <li>Tiene un mensaje claro en imperativo: "Agrega validación de correo".</li>
+      <li>Deja el proyecto funcionando.</li>
+    </ul>
+  </div>
+
+  <div><a class="btn" href="#git-juego">Ir al juego</a></div>
+</section>
+
+<!-- GIT: JUEGO -->
+<section class="view topic-git" id="v-git-juego" hidden>
+  <div class="head">
+    <div class="kicker">Tema 1</div>
+    <h1>Git: elige el comando</h1>
+    <div class="sub"><a href="#git">Aprender</a><a class="on" href="#git-juego">Jugar</a></div>
+    <p class="lead">Lee la situación y elige el comando correcto.</p>
+  </div>
+  <div class="panel game" id="g-git"></div>
+</section>
+
+<!-- GITHUB: APRENDER -->
+<section class="view topic-github" id="v-github" hidden>
+  <div class="head">
+    <div class="kicker">Tema 2</div>
+    <h1>GitHub</h1>
+    <div class="sub"><a class="on" href="#github">Aprender</a><a href="#github-juego">Jugar</a></div>
+  </div>
+
+  <div>
+    <h2>Qué es</h2>
+    <p>GitHub es un servicio en la nube que aloja repositorios Git y facilita el trabajo en equipo.</p>
+    <div class="grid">
+      <div class="panel"><h3>Git</h3><p class="muted">La herramienta. Vive en tu equipo y guarda el historial.</p></div>
+      <div class="panel"><h3>GitHub</h3><p class="muted">El lugar donde se comparte. Añade revisión, tareas y automatización.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Conceptos clave</h2>
+    <div class="grid">
+      <div class="panel"><h3>Repositorio remoto</h3><p class="muted">La copia en GitHub. Por convención se llama <code>origin</code>.</p></div>
+      <div class="panel"><h3>Fork</h3><p class="muted">Copia de un repositorio ajeno en tu cuenta.</p></div>
+      <div class="panel"><h3>Pull Request</h3><p class="muted">Propuesta para fusionar tus cambios en otra rama.</p></div>
+      <div class="panel"><h3>Issue</h3><p class="muted">Una tarea, un error o una idea para discutir.</p></div>
+      <div class="panel"><h3>Actions</h3><p class="muted">Ejecuta pruebas y despliegues de forma automática.</p></div>
+      <div class="panel"><h3>Protección de rama</h3><p class="muted">Exige revisión y pruebas antes de fusionar en <code>main</code>.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Flujo de colaboración</h2>
+    <ol class="steps">
+      <li>Crea una rama para tu cambio.</li>
+      <li>Haz commits en esa rama.</li>
+      <li>Súbela con <code>git push origin mi-rama</code>.</li>
+      <li>Abre un Pull Request.</li>
+      <li>Tu equipo revisa y comenta.</li>
+      <li>Se aprueba y se fusiona.</li>
+    </ol>
+  </div>
+
+  <div><a class="btn" href="#github-juego">Ir al juego</a></div>
+</section>
+
+<!-- GITHUB: JUEGO -->
+<section class="view topic-github" id="v-github-juego" hidden>
+  <div class="head">
+    <div class="kicker">Tema 2</div>
+    <h1>GitHub: une las parejas</h1>
+    <div class="sub"><a href="#github">Aprender</a><a class="on" href="#github-juego">Jugar</a></div>
+    <p class="lead">Toca un término y después su definición.</p>
+  </div>
+  <div class="panel game" id="g-github"></div>
+</section>
+
+<!-- GITFLOW: APRENDER -->
+<section class="view topic-gitflow" id="v-gitflow" hidden>
+  <div class="head">
+    <div class="kicker">Tema 3</div>
+    <h1>GitFlow</h1>
+    <div class="sub"><a class="on" href="#gitflow">Aprender</a><a href="#gitflow-juego">Jugar</a></div>
+  </div>
+
+  <div>
+    <h2>Qué es</h2>
+    <p>GitFlow es un modelo de ramas para organizar versiones. Cada tipo de rama tiene un propósito, un origen y un destino.</p>
+    <div class="panel diagram">
+      <svg viewBox="0 0 620 290" role="img" aria-label="Diagrama de ramas: main arriba, develop abajo, con ramas hotfix, release y feature que salen y vuelven a ellas.">
+        <g>
+          <line class="guide" x1="0" y1="40" x2="620" y2="40"/>
+          <line class="guide" x1="0" y1="90" x2="620" y2="90"/>
+          <line class="guide" x1="0" y1="140" x2="620" y2="140"/>
+          <line class="guide" x1="0" y1="190" x2="620" y2="190"/>
+          <line class="guide" x1="0" y1="250" x2="620" y2="250"/>
+        </g>
+        <text class="lb" x="0" y="28">main</text>
+        <text class="lb" x="0" y="78">hotfix/*</text>
+        <text class="lb" x="0" y="128">release/*</text>
+        <text class="lb" x="0" y="178">develop</text>
+        <text class="lb" x="0" y="238">feature/*</text>
+
+        <line class="br b-main" x1="40" y1="40" x2="600" y2="40"/>
+        <line class="br b-dev" x1="40" y1="190" x2="600" y2="190"/>
+        <path class="br b-feat" d="M110 190 L150 250 L200 250 L230 190"/>
+        <path class="br b-hot" d="M250 40 L270 90 L290 90 L310 40 M290 90 L310 190"/>
+        <path class="br b-rel" d="M370 190 L390 140 L470 140 L520 40 M470 140 L540 190"/>
+
+        <circle class="dot b-main" cx="70" cy="40" r="6"/>
+        <circle class="dot b-main" cx="310" cy="40" r="6"/>
+        <circle class="dot b-main" cx="520" cy="40" r="6"/>
+        <text class="tag" x="70" y="26">v1.0</text>
+        <text class="tag" x="310" y="26">v1.0.1</text>
+        <text class="tag" x="520" y="26">v2.0</text>
+
+        <circle class="dot b-dev" cx="70" cy="190" r="6"/>
+        <circle class="dot b-dev" cx="110" cy="190" r="6"/>
+        <circle class="dot b-dev" cx="230" cy="190" r="6"/>
+        <circle class="dot b-dev" cx="310" cy="190" r="6"/>
+        <circle class="dot b-dev" cx="370" cy="190" r="6"/>
+        <circle class="dot b-dev" cx="540" cy="190" r="6"/>
+
+        <circle class="dot b-feat" cx="150" cy="250" r="6"/>
+        <circle class="dot b-feat" cx="200" cy="250" r="6"/>
+        <circle class="dot b-hot" cx="270" cy="90" r="6"/>
+        <circle class="dot b-hot" cx="290" cy="90" r="6"/>
+        <circle class="dot b-rel" cx="390" cy="140" r="6"/>
+        <circle class="dot b-rel" cx="430" cy="140" r="6"/>
+        <circle class="dot b-rel" cx="470" cy="140" r="6"/>
+      </svg>
+    </div>
+  </div>
+
+  <div>
+    <h2>Las ramas</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Rama</th><th>Sale de</th><th>Se fusiona en</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td><code>main</code></td><td>-</td><td>-</td><td>Código en producción. Cada fusión lleva una etiqueta de versión.</td></tr>
+          <tr><td><code>develop</code></td><td><code>main</code></td><td>-</td><td>Integra lo que se publicará después.</td></tr>
+          <tr><td><code>feature/*</code></td><td><code>develop</code></td><td><code>develop</code></td><td>Una funcionalidad nueva.</td></tr>
+          <tr><td><code>release/*</code></td><td><code>develop</code></td><td><code>main</code> y <code>develop</code></td><td>Preparar una versión: ajustes finales y número de versión.</td></tr>
+          <tr><td><code>hotfix/*</code></td><td><code>main</code></td><td><code>main</code> y <code>develop</code></td><td>Arreglo urgente de producción.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h2>Cuándo usarlo</h2>
+    <p>Sirve cuando publicas versiones planificadas. Si despliegas varias veces al día, suele bastar con ramas cortas que salen de <code>main</code>.</p>
+  </div>
+
+  <div><a class="btn" href="#gitflow-juego">Ir al juego</a></div>
+</section>
+
+<!-- GITFLOW: JUEGO -->
+<section class="view topic-gitflow" id="v-gitflow-juego" hidden>
+  <div class="head">
+    <div class="kicker">Tema 3</div>
+    <h1>GitFlow: ordena los pasos</h1>
+    <div class="sub"><a href="#gitflow">Aprender</a><a class="on" href="#gitflow-juego">Jugar</a></div>
+    <p class="lead">Toca los pasos en el orden correcto. Son tres rondas.</p>
+  </div>
+  <div class="panel game" id="g-gitflow"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function verdict(p){return p>=80?'Muy bien. Dominas este tema.':p>=50?'Vas bien. Repasa la pantalla Aprender y vuelve a intentarlo.':'Repasa la pantalla Aprender y vuelve a intentarlo.'}
+
+  /* progreso */
+  var best = {git:null,github:null,gitflow:null};
+  try{var s=JSON.parse(localStorage.getItem('aula-git')||'null');if(s){best.git=s.git;best.github=s.github;best.gitflow=s.gitflow}}catch(e){}
+  function renderBest(){
+    Object.keys(best).forEach(function(k){
+      document.querySelectorAll('[data-best="'+k+'"]').forEach(function(el){el.textContent = best[k]==null ? 'Sin jugar' : 'Mejor resultado: '+best[k]+'%'});
+    });
+  }
+  function saveBest(k,p){
+    if(best[k]==null||p>best[k]){best[k]=p;try{localStorage.setItem('aula-git',JSON.stringify(best))}catch(e){}}
+    renderBest();
+  }
+
+  /* rutas */
+  var views=['inicio','git','git-juego','github','github-juego','gitflow','gitflow-juego'];
+  function route(){
+    var h=(location.hash||'#inicio').slice(1);
+    if(views.indexOf(h)<0)h='inicio';
+    views.forEach(function(v){$('#v-'+v).hidden=(v!==h)});
+    var topic=h.split('-')[0];
+    document.querySelectorAll('.tabs a').forEach(function(a){
+      var on=a.getAttribute('data-t')===topic;
+      a.classList.toggle('on',on);
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+
+  function resultHTML(pct,detail,restartAttr,nextHref){
+    return '<div class="result"><div class="big">'+pct+'%</div><p><strong>'+esc(detail)+'</strong></p><p class="muted">'+esc(verdict(pct))+'</p>'+
+      '<div class="row-btns"><button class="btn" '+restartAttr+'>Jugar de nuevo</button><a class="btn ghost" href="'+nextHref+'">Volver al inicio</a></div></div>';
+  }
+
+  /* ===== JUEGO 1: GIT ===== */
+  var GQ=[
+    {q:'Quieres empezar a versionar una carpeta nueva.',o:['git init','git clone','git commit','git status'],e:'git init crea el repositorio en la carpeta actual.'},
+    {q:'Quieres saber qué archivos cambiaron y cuáles están preparados.',o:['git status','git log','git merge','git init'],e:'git status resume el estado del directorio de trabajo y del área de preparación.'},
+    {q:'Quieres preparar todos los cambios para el siguiente commit.',o:['git add .','git push','git merge','git log'],e:'git add mueve los cambios al área de preparación.'},
+    {q:'Quieres guardar los cambios preparados con un mensaje.',o:['git commit -m "mensaje"','git add -m "mensaje"','git push "mensaje"','git status -m "mensaje"'],e:'git commit crea el commit con lo que está en el área de preparación.'},
+    {q:'Quieres crear una rama nueva y moverte a ella.',o:['git switch -c mi-rama','git branch -d mi-rama','git merge mi-rama','git clone mi-rama'],e:'La opción -c crea la rama y cambia a ella en un solo paso.'},
+    {q:'Quieres ver el historial en una línea por commit.',o:['git log --oneline','git status --short','git diff','git stash list'],e:'git log --oneline muestra el hash corto y el mensaje de cada commit.'},
+    {q:'Quieres traer a tu rama actual los cambios de otra rama.',o:['git merge otra-rama','git switch otra-rama','git push otra-rama','git stash otra-rama'],e:'git merge integra la otra rama en la que tienes activa.'},
+    {q:'Quieres copiar un repositorio remoto a tu equipo.',o:['git clone URL','git init URL','git commit URL','git remote URL'],e:'git clone descarga el repositorio completo con su historial.'},
+    {q:'Quieres descartar los cambios sin guardar de un archivo.',o:['git restore archivo','git add archivo','git branch archivo','git commit archivo'],e:'git restore devuelve el archivo al último estado guardado.'},
+    {q:'Tienes cambios a medias y necesitas cambiar de rama sin hacer commit.',o:['git stash','git merge','git clone','git init'],e:'git stash guarda los cambios aparte y deja el directorio limpio.'}
+  ];
+  var g1;
+  function g1Start(){
+    g1={i:0,s:0,sel:null,qs:shuffle(GQ).map(function(q){
+      return {q:q.q,e:q.e,opts:shuffle(q.o.map(function(t,i){return {t:t,ok:i===0}}))};
+    })};
+    g1Render();
+  }
+  function g1Render(){
+    var root=$('#g-git');
+    if(g1.i>=g1.qs.length){
+      var p=Math.round(g1.s/g1.qs.length*100);
+      saveBest('git',p);
+      root.innerHTML=resultHTML(p,g1.s+' de '+g1.qs.length+' respuestas correctas','data-g1="restart"','#inicio');
+      return;
+    }
+    var q=g1.qs[g1.i],ans=g1.sel!=null;
+    var h='<div class="meter"><span>Pregunta '+(g1.i+1)+' de '+g1.qs.length+'</span><div class="track"><div class="fill" style="width:'+(g1.i/g1.qs.length*100)+'%"></div></div><span>'+g1.s+' aciertos</span></div>';
+    h+='<div class="q">'+esc(q.q)+'</div><div class="opts">';
+    q.opts.forEach(function(o,k){
+      var c='opt';
+      if(ans){if(o.ok)c+=' ok';else if(k===g1.sel)c+=' bad'}
+      h+='<button class="'+c+'" data-k="'+k+'"'+(ans?' disabled':'')+'>'+esc(o.t)+'</button>';
+    });
+    h+='</div>';
+    if(ans){
+      var good=q.opts[g1.sel].ok;
+      h+='<div class="note '+(good?'ok':'bad')+'" role="status"><strong>'+(good?'Correcto. ':'Incorrecto. ')+'</strong>'+esc(q.e)+'</div>';
+      h+='<div><button class="btn" data-g1="next">'+(g1.i+1>=g1.qs.length?'Ver resultado':'Siguiente')+'</button></div>';
+    }
+    root.innerHTML=h;
+  }
+  $('#g-git').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-k')&&g1.sel==null){
+      g1.sel=+b.getAttribute('data-k');
+      if(g1.qs[g1.i].opts[g1.sel].ok)g1.s++;
+      g1Render();
+    }else if(b.getAttribute('data-g1')==='next'){g1.i++;g1.sel=null;g1Render()}
+    else if(b.getAttribute('data-g1')==='restart'){g1Start()}
+  });
+
+  /* ===== JUEGO 2: GITHUB ===== */
+  var PAIRS=[
+    {id:0,t:'Fork',d:'Copia de un repositorio ajeno en tu cuenta.'},
+    {id:1,t:'Pull Request',d:'Propuesta para fusionar tus cambios en otra rama.'},
+    {id:2,t:'Issue',d:'Tarea, error o idea para discutir.'},
+    {id:3,t:'origin',d:'Nombre habitual del repositorio remoto.'},
+    {id:4,t:'Actions',d:'Ejecuta pruebas y despliegues automáticamente.'},
+    {id:5,t:'Protección de rama',d:'Exige revisión antes de fusionar en main.'}
+  ];
+  var g2;
+  function g2Start(){g2={defs:shuffle(PAIRS),terms:shuffle(PAIRS),sel:null,done:{},nDone:0,err:0,flash:null,end:false};g2Render()}
+  function g2Render(){
+    var root=$('#g-github');
+    if(g2.nDone===PAIRS.length){
+      var p=Math.round(PAIRS.length/(PAIRS.length+g2.err)*100);
+      saveBest('github',p);
+      root.innerHTML=resultHTML(p,'Terminaste con '+g2.err+(g2.err===1?' error':' errores'),'data-g2="restart"','#inicio');
+      return;
+    }
+    var h='<div class="meter"><span>'+g2.nDone+' de '+PAIRS.length+' parejas</span><div class="track"><div class="fill" style="width:'+(g2.nDone/PAIRS.length*100)+'%"></div></div><span>'+g2.err+(g2.err===1?' error':' errores')+'</span></div>';
+    h+='<div class="match"><div>';
+    g2.terms.forEach(function(p){
+      var c='m term';if(g2.done[p.id])c+=' done';else if(g2.sel===p.id)c+=' sel';
+      if(g2.flash&&g2.flash.t===p.id)c+=' wrong';
+      h+='<button class="'+c+'" data-t="'+p.id+'"'+(g2.done[p.id]?' disabled':'')+'>'+esc(p.t)+'</button>';
+    });
+    h+='</div><div>';
+    g2.defs.forEach(function(p){
+      var c='m';if(g2.done[p.id])c+=' done';
+      if(g2.flash&&g2.flash.d===p.id)c+=' wrong';
+      h+='<button class="'+c+'" data-d="'+p.id+'"'+(g2.done[p.id]?' disabled':'')+'>'+esc(p.d)+'</button>';
+    });
+    h+='</div></div>';
+    root.innerHTML=h;
+  }
+  $('#g-github').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.getAttribute('data-g2')==='restart'){g2Start();return}
+    if(b.hasAttribute('data-t')){g2.sel=+b.getAttribute('data-t');g2.flash=null;g2Render();return}
+    if(b.hasAttribute('data-d')){
+      if(g2.sel==null)return;
+      var d=+b.getAttribute('data-d');
+      if(d===g2.sel){g2.done[d]=true;g2.nDone++;g2.sel=null;g2.flash=null;g2Render()}
+      else{
+        g2.err++;g2.flash={t:g2.sel,d:d};g2.sel=null;g2Render();
+        setTimeout(function(){g2.flash=null;if(g2.nDone<PAIRS.length)g2Render()},600);
+      }
+    }
+  });
+
+  /* ===== JUEGO 3: GITFLOW ===== */
+  var ROUNDS=[
+    {name:'Feature',steps:['Crear feature/login desde develop','Hacer commits en la rama','Abrir un Pull Request hacia develop','Fusionar en develop','Eliminar la rama feature']},
+    {name:'Release',steps:['Crear release/1.2 desde develop','Corregir detalles y subir el número de versión','Fusionar en main y etiquetar v1.2','Fusionar también en develop','Eliminar la rama release']},
+    {name:'Hotfix',steps:['Crear hotfix/pago desde main','Corregir el error','Fusionar en main y etiquetar v1.2.1','Fusionar también en develop','Eliminar la rama hotfix']}
+  ];
+  var g3;
+  function g3Start(){g3={r:0,score:0,total:0};g3Round()}
+  function g3Round(){
+    var n=ROUNDS[g3.r].steps.length;
+    var idx=[];for(var i=0;i<n;i++)idx.push(i);
+    var pool=shuffle(idx);
+    var tries=0;while(tries<10&&pool.join()===idx.join()){pool=shuffle(idx);tries++}
+    g3.pool=pool;g3.placed=[];g3.checked=false;g3.hits=0;
+    g3Render();
+  }
+  function g3Render(){
+    var root=$('#g-gitflow');
+    var R=ROUNDS[g3.r],n=R.steps.length;
+    if(g3.r>=ROUNDS.length){
+      var p=Math.round(g3.score/g3.total*100);
+      saveBest('gitflow',p);
+      root.innerHTML=resultHTML(p,g3.score+' de '+g3.total+' pasos en su lugar','data-g3="restart"','#inicio');
+      return;
+    }
+    var h='<div class="meter"><span>Ronda '+(g3.r+1)+' de '+ROUNDS.length+': '+esc(R.name)+'</span><div class="track"><div class="fill" style="width:'+(g3.r/ROUNDS.length*100)+'%"></div></div><span>'+g3.score+' pasos bien</span></div>';
+    h+='<div class="order"><div><h3>Tu orden</h3><ol class="slots">';
+    for(var k=0;k<n;k++){
+      var s=g3.placed[k],c='slot';
+      if(g3.checked&&s!=null)c+=(s===k?' ok':' bad');
+      h+='<li class="'+c+'"><span class="n">'+(k+1)+'</span>'+(s!=null?'<button data-un="'+k+'"'+(g3.checked?' disabled':'')+'>'+esc(R.steps[s])+'</button>':'')+'</li>';
+    }
+    h+='</ol></div><div><h3>Pasos disponibles</h3><div class="pool">';
+    g3.pool.forEach(function(s){
+      if(g3.placed.indexOf(s)<0)h+='<button data-s="'+s+'">'+esc(R.steps[s])+'</button>';
+    });
+    h+='</div></div></div>';
+    if(g3.checked){
+      var ok=g3.hits===n;
+      h+='<div class="note '+(ok?'ok':'bad')+'" role="status"><strong>'+g3.hits+' de '+n+' en su lugar.</strong>';
+      if(!ok){
+        h+=' Orden correcto:<ol class="steps" style="margin-top:8px">'+R.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
+      }
+      h+='</div>';
+      h+='<div><button class="btn" data-g3="next">'+(g3.r+1>=ROUNDS.length?'Ver resultado':'Siguiente ronda')+'</button></div>';
+    }else{
+      h+='<div class="row-btns"><button class="btn" data-g3="check"'+(g3.placed.length===n?'':' disabled')+'>Comprobar</button><button class="btn ghost" data-g3="reset"'+(g3.placed.length?'':' disabled')+'>Reiniciar ronda</button></div>';
+    }
+    root.innerHTML=h;
+  }
+  $('#g-gitflow').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.disabled)return;
+    var a=b.getAttribute('data-g3');
+    if(b.hasAttribute('data-s')&&!g3.checked){g3.placed.push(+b.getAttribute('data-s'));g3Render();return}
+    if(b.hasAttribute('data-un')&&!g3.checked){g3.placed.splice(+b.getAttribute('data-un'),1);g3Render();return}
+    if(a==='reset'){g3.placed=[];g3Render()}
+    else if(a==='check'){
+      var n=ROUNDS[g3.r].steps.length,hits=0;
+      g3.placed.forEach(function(s,k){if(s===k)hits++});
+      g3.hits=hits;g3.score+=hits;g3.total+=n;g3.checked=true;g3Render();
+    }
+    else if(a==='next'){g3.r++;if(g3.r>=ROUNDS.length)g3Render();else g3Round()}
+    else if(a==='restart'){g3Start()}
+  });
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-g1="restart"]');if(b)g1Start();
+  });
+
+  g1Start();g2Start();g3Start();renderBest();route();
+})();
+</script>
+
+</body></html>
